@@ -1,0 +1,4 @@
+#ifndef PKTRIGGERCORD_NATIVE_COMPAT_UTIME_H
+#define PKTRIGGERCORD_NATIVE_COMPAT_UTIME_H
+#include <sys/utime.h>
+#endif

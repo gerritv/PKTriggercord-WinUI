@@ -10,4 +10,10 @@
     <Platform Solution="*|x86" Project="x86" />
     <Deploy />
   </Project>
+  <Project Path="native\PKTriggerCord.Native.vcxproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="native\PKTriggerCord.AbiProbe.vcxproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>

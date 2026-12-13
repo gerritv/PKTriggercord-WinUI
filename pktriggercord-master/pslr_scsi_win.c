@@ -91,7 +91,7 @@ char **get_drives(int *driveNum) {
     return ret;
 }
 
-pslr_result get_drive_info(char* drive_name, int* device,
+pslr_result get_drive_info(char* drive_name, FDTYPE* device,
                            char* vendor_id, int vendor_id_size_max,
                            char* product_id, int product_id_size_max
                           ) {
@@ -134,7 +134,7 @@ pslr_result get_drive_info(char* drive_name, int* device,
                 CancelIo(hDrive);
             }
         } else {
-            *device = (int)hDrive;
+            *device = hDrive;
             drive_status = PSLR_OK;
 
             pdescriptor = (STORAGE_DEVICE_DESCRIPTOR *)descriptorBuf;
@@ -164,11 +164,11 @@ pslr_result get_drive_info(char* drive_name, int* device,
     return drive_status;
 }
 
-void close_drive(int *device) {
-    CloseHandle((HANDLE)*device);
+void close_drive(FDTYPE *device) {
+    CloseHandle(*device);
 }
 
-int scsi_read(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
+int scsi_read(FDTYPE sg_fd, uint8_t *cmd, uint32_t cmdLen,
               uint8_t *buf, uint32_t bufLen) {
     SCSI_PASS_THROUGH_WITH_BUFFER sptdwb;
     DWORD outByte=0;
@@ -192,7 +192,7 @@ int scsi_read(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
     memset(sptdwb.sptd.Cdb, 0, sizeof(sptdwb.sptd.Cdb));
     memcpy(sptdwb.sptd.Cdb, cmd, cmdLen);
 
-    Status=DeviceIoControl((HANDLE)sg_fd,
+    Status=DeviceIoControl(sg_fd,
                            IOCTL_SCSI_PASS_THROUGH_DIRECT,
                            &sptdwb,
                            sizeof(sptdwb),
@@ -203,7 +203,7 @@ int scsi_read(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
     if (Status==0) {
         LastError = GetLastError();
         if (LastError != 0) {
-            CancelIo((HANDLE)sg_fd);
+            CancelIo(sg_fd);
         }
     }
 
@@ -220,7 +220,7 @@ int scsi_read(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
     }
 }
 
-int scsi_write(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
+int scsi_write(FDTYPE sg_fd, uint8_t *cmd, uint32_t cmdLen,
                uint8_t *buf, uint32_t bufLen) {
     SCSI_PASS_THROUGH_WITH_BUFFER sptdwb;
     DWORD outByte=0;
@@ -243,7 +243,7 @@ int scsi_write(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
     memset(sptdwb.sptd.Cdb, 0, sizeof(sptdwb.sptd.Cdb));
     memcpy(sptdwb.sptd.Cdb, cmd, cmdLen);
 
-    Status=DeviceIoControl((HANDLE)sg_fd,
+    Status=DeviceIoControl(sg_fd,
                            IOCTL_SCSI_PASS_THROUGH_DIRECT,
                            &sptdwb,
                            sizeof(sptdwb),
@@ -254,7 +254,7 @@ int scsi_write(int sg_fd, uint8_t *cmd, uint32_t cmdLen,
     if (Status==0) {
         LastError = GetLastError();
         if (LastError != 0) {
-            CancelIo((HANDLE)sg_fd);
+            CancelIo(sg_fd);
         }
     }
     if (LastError != 0) {

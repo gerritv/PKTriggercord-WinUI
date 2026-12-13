@@ -39,7 +39,9 @@
 #include <string.h>
 #include <stdbool.h>
 #include <fcntl.h>
-#ifndef RAD10
+#ifdef RAD10
+#include "win32_io.h"
+#else
 #include <unistd.h>
 #endif
 #include "js0n.h"

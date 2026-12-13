@@ -1,0 +1,79 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{71AB8B8D-59A9-4D1A-B9BC-89D847C56603}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>PKTriggerCord.Native</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\artifacts\native\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\artifacts\obj\native\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>PKTriggerCord.Native</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <PreprocessorDefinitions>RAD10;WIN32;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;PKTDATADIR=&quot;.&quot;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ForcedIncludeFiles>$(ProjectDir)compat\win32_preinclude.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(ProjectDir)compat;$(ProjectDir)..\pktriggercord-master;$(ProjectDir)..\pktriggercord-master\rad10;$(ProjectDir)..\pktriggercord-master\src\external\js0n;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <CallingConvention>CDecl</CallingConvention>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>$(ProjectDir)PKTriggerCord.Native.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_enum.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_scsi.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_log.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_lens.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_model.c" />
+    <ClCompile Include="$(ProjectDir)..\pktriggercord-master\pslr_utils.c" />
+    <ClCompile Include="$(ProjectDir)compat\js0n_msvc.c" />
+    <ClCompile Include="$(ProjectDir)compat\win32_timing.c" />
+    <ClCompile Include="$(ProjectDir)compat\native_memory.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(ProjectDir)..\pktriggercord-master\pentax_settings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(ProjectDir)..\pktriggercord-master\COPYING" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

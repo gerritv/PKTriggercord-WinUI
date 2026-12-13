@@ -44,6 +44,8 @@ The current Windows 11 + K-5 combination is the first acceptance baseline. The i
 
 ### 2. Build the native camera library
 
+Status: **Complete for the x64 native build baseline.** Debug and Release DLLs build with Visual Studio 18 v145; the ABI probe runs in Release, and binary inspection confirms 85 named exports, x64 architecture, and a single KERNEL32.dll dependency. The measured ABI is pointer=8, pslr_status=256, pslr_settings=80, pslr_rational_t=8, and 4-byte enums. GTK is excluded. The probe also validates the Windows JSON compatibility parser against the included Pentax settings file.
+
 - Separate the camera library build from the GTK application build.
 - Produce a 64-bit Windows native DLL from the protocol, model, utility, and Windows transport sources.
 - Verify exported symbols, calling conventions, structure layouts, and native dependencies.

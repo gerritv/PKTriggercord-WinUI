@@ -3,3 +3,6 @@ bin/
 obj/
 *.csproj.user
 pktriggercord-master.zip
+
+# Native DLL build outputs
+artifacts/

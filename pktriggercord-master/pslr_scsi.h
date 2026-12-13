@@ -56,8 +56,10 @@ typedef enum {
     PSLR_ERROR_MAX
 } pslr_result;
 
-/* This also could be used to specify FDTYPE HANDLE for Win32, but this seems tricky with includes */
-#ifdef LIBGPHOTO2
+/* Use the native Windows handle type on the 64-bit Windows build. */
+#ifdef RAD10
+#define FDTYPE HANDLE
+#elif defined(LIBGPHOTO2)
 typedef struct _GPPort GPPort;
 #define FDTYPE GPPort*
 #else
