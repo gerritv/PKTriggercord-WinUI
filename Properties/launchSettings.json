@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PKTriggercord-WinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PKTriggercord-WinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
