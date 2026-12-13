@@ -53,6 +53,8 @@ Status: **Complete for the x64 native build baseline.** Debug and Release DLLs b
 
 ### 3. Create the C# interop layer
 
+Status: **Complete for the initial API surface.** The x64 WinUI project builds cleanly. The C# wrapper uses a safe native handle, copies/frees downloaded buffers in the DLL, models status/settings and native enum values, serializes calls per camera, and exposes asynchronous operations and progress callbacks. A hardware smoke check connected to the K-5, read status, and disconnected cleanly when run with raw-volume access. The bundled JSON settings table has no entry for the detected K-5 ID, so these settings currently report `Unknown`. Windows denied raw-volume access to the unelevated probe; the app's packaged launch/access model needs resolution during phase 4.
+
 - Wrap native handles with deterministic disposal and safe lifetime management.
 - Define C# representations for status, settings, enums, errors, callbacks, and downloaded buffers.
 - Ensure long-running USB operations do not block the WinUI UI thread.
