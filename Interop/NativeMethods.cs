@@ -14,10 +14,34 @@ internal static class NativeMethods
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_shutter(SafeCameraHandle handle);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_focus(SafeCameraHandle handle);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_status(SafeCameraHandle handle, out NativeStatus status);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_model_status_buffer_size(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_status_buffer(SafeCameraHandle handle, [Out] byte[] statusBuffer);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_settings_json(SafeCameraHandle handle, out NativeSettings settings);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_buffer(SafeCameraHandle handle, int bufferNumber, NativeBufferType type, int resolution, out IntPtr data, out uint length);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern void pktriggercord_free(IntPtr memory);
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_progress_callback(SafeCameraHandle handle, ProgressCallback? callback, UIntPtr userData);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_exposure_mode(SafeCameraHandle handle, int mode);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_iso(SafeCameraHandle handle, uint value, uint autoMin, uint autoMax);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_aperture(SafeCameraHandle handle, NativeRational value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_shutter(SafeCameraHandle handle, NativeRational value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_expose_compensation(SafeCameraHandle handle, NativeRational value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_stars(SafeCameraHandle handle, int stars);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_resolution(SafeCameraHandle handle, int megapixels);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_image_tone(SafeCameraHandle handle, int tone);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_saturation(SafeCameraHandle handle, int value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_sharpness(SafeCameraHandle handle, int value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_contrast(SafeCameraHandle handle, int value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_jpeg_hue(SafeCameraHandle handle, int value);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_set_user_file_format(SafeCameraHandle handle, int format);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_delete_buffer(SafeCameraHandle handle, int bufferNumber);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_green_button(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_ae_lock(SafeCameraHandle handle, [MarshalAs(UnmanagedType.I1)] bool locked);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_model_max_jpeg_stars(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_model_jpeg_property_levels(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_model_max_supported_image_tone(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] [return: MarshalAs(UnmanagedType.I1)] internal static extern bool pslr_get_model_has_jpeg_hue(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern IntPtr pslr_get_model_jpeg_resolutions(SafeCameraHandle handle);
+    [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)] internal static extern int pslr_get_jpeg_resolution(SafeCameraHandle handle, int resolutionCode);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void ProgressCallback(uint current, uint total);

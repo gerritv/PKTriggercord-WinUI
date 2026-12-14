@@ -1,5 +1,20 @@
 # Changes
 
+## 2026-12-14 — WinUI camera interface
+
+- Reorganized the page into shooting, camera state, capture preview, and download tasks.
+- Added a preview image surface, JPEG/RAW/preview download selection, save feedback, and native byte progress reporting.
+- Added live camera status fields and read-only availability indicators for camera options exposed by the current native bridge.
+- Kept camera operations asynchronous and surfaced current operation progress and failures in the page.
+- Added status info and raw status hexdump dialogs, plus an RGB histogram generated from the downloaded preview.
+- Sized the hexdump view for multi-row output and allocate the full native status buffer before reading it.
+- Added asynchronous camera disconnect during window close so the USB session is released on normal exit.
+- Replaced the abbreviated status dialog with a managed full report built from every field in the native status and settings structs; this avoids a native struct-by-value call that returned only the first line.
+- Added a camera settings dialog for exposure, JPEG controls, file format, save naming/folder, auto-save, auto-delete, save-as, and buffer deletion.
+- Made camera setting changes live and corrected the aperture slider's lens f-number bounds.
+- Compactly arranged exposure and JPEG controls in two columns and placed Save Settings beneath them so the full dialog fits a smaller viewport.
+- Expanded the settings popup again while keeping its compact vertical layout.
+
 ## 2026-12-14 — K-5 proof of concept (Issue #3)
 
 - Added a WinUI camera workflow for discovery, connection, status refresh, focus, shutter, buffer download, disconnect, and reconnect.

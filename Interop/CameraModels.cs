@@ -28,6 +28,14 @@ public sealed record CameraSettings(
     CameraSetting<bool> Astrotracer, CameraSetting<ushort> AstrotracerTimerSeconds,
     CameraSetting<bool> HorizonCorrection, CameraSetting<bool> RemoteBulbModePressPress);
 
+public sealed record CameraSettingsState(
+    CameraStatus Status, CameraRational SetShutterSpeed, CameraRational SetAperture,
+    CameraRational LensMinAperture, CameraRational LensMaxAperture,
+    int JpegQuality, int JpegResolution, int JpegTone,
+    int JpegSaturation, int JpegSharpness, int JpegContrast, int JpegHue,
+    int[] JpegResolutions, int MaxJpegStars, int JpegPropertyShift, int MaxImageTone,
+    bool HasJpegHue, bool HasUserMode, bool AeLocked, int UserFileFormat);
+
 public sealed record CameraDownload(int BufferNumber, CameraBufferType Type, byte[] Data)
 {
     public int Length => Data.Length;
