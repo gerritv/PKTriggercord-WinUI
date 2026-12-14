@@ -62,6 +62,8 @@ Status: **Complete for the initial API surface.** The x64 WinUI project builds c
 
 ### 4. Deliver a K-5 proof of concept
 
+Status: **Complete: live K-5 proof of concept demonstrated on Windows 11 without UAC elevation.** `CameraDevice.Create()` routes through `pslr_init(NULL, NULL)`, which scans drive letters using `get_drives()` and `get_drive_info()` in `pslr_scsi_win.c`, matching upstream PKTriggerCord. On 2026-12-14 the unpackaged x64 WinUI app discovered and connected to the K-5, read and refreshed status, completed focus and shutter actions, downloaded buffer 0 as a 2,280,881-byte JPEG to `Pictures\PKTether\K5-buffer0-20261214-120539.jpg`, disconnected cleanly, then rediscovered and reconnected. The first buffer read was attempted during a 13-second exposure and correctly failed while the buffer mask was empty; after refreshing status showed the exposure complete (`1/500 s`, buffer mask `0x0001`), the retry succeeded. The app did not launch with only the framework-dependent unpackaged output, so `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` was added; the self-contained app then launched from the normal desktop session with no elevation. The x64 Debug build succeeds with zero warnings and errors.
+
 Using the user's Windows 11 desktop and Pentax K-5, demonstrate:
 
 - Camera discovery and connection.

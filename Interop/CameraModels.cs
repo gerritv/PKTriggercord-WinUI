@@ -47,7 +47,7 @@ public sealed class CameraInitializationException : Exception
     public string? Model { get; }
     public string? Device { get; }
     public CameraInitializationException(string? model, string? device)
-        : base($"Could not open a Pentax camera (model: {model ?? "auto"}, device: {device ?? "auto"}). Check USB Mass Storage mode, the assigned drive, and access to the raw volume.")
+        : base($"Could not open a Pentax camera (model: {model ?? "auto"}, device: {device ?? "auto"}). Check that the camera is on and in USB Mass Storage mode, then confirm Windows assigned it a drive letter accessible to this process.")
     { Model = model; Device = device; }
 }
 
