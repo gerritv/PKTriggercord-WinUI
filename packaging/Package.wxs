@@ -1,29 +1,29 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
-      Name="PKTriggercord WinUI"
-      Manufacturer="PKTriggercord WinUI"
+      Name="Pentax K Tether"
+      Manufacturer="Community Project"
       Version="$(var.ProductVersion)"
       UpgradeCode="6E847D85-E1CA-4C7D-9CAC-820C0EB911F7"
       Scope="perMachine">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of PKTriggercord WinUI is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Pentax K Tether is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="APPDIRECTORY" Name="PKTriggercord WinUI" />
+      <Directory Id="APPDIRECTORY" Name="Pentax K Tether" />
     </StandardDirectory>
     <StandardDirectory Id="CommonAppDataFolder">
       <Directory Id="COMMONPROGRAMSMICROSOFT" Name="Microsoft">
         <Directory Id="COMMONPROGRAMSWINDOWS" Name="Windows">
           <Directory Id="COMMONPROGRAMSSTARTMENU" Name="Start Menu">
             <Directory Id="COMMONPROGRAMSFOLDER" Name="Programs">
-              <Directory Id="APPLICATIONPROGRAMMENUFOLDER" Name="PKTriggercord WinUI" />
+              <Directory Id="APPLICATIONPROGRAMMENUFOLDER" Name="Pentax K Tether" />
             </Directory>
           </Directory>
         </Directory>
       </Directory>
     </StandardDirectory>
 
-    <Feature Id="MainFeature" Title="PKTriggercord WinUI" Level="1">
+    <Feature Id="MainFeature" Title="Pentax K Tether" Level="1">
       <ComponentGroupRef Id="PublishedApplicationFiles" />
       <ComponentRef Id="StartMenuShortcut" />
     </Feature>
@@ -38,8 +38,8 @@
 
   <Fragment>
     <Component Id="StartMenuShortcut" Directory="APPLICATIONPROGRAMMENUFOLDER">
-      <Shortcut Id="ApplicationShortcut" Name="PKTriggercord WinUI" Target="[APPDIRECTORY]PKTriggercord-WinUI.exe" WorkingDirectory="APPDIRECTORY" />
-      <RegistryValue Root="HKLM" Key="Software\PKTriggercord WinUI" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      <Shortcut Id="ApplicationShortcut" Name="Pentax K Tether" Target="[APPDIRECTORY]PKTriggercord-WinUI.exe" WorkingDirectory="APPDIRECTORY" />
+      <RegistryValue Root="HKLM" Key="Software\Pentax K Tether" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
       <RemoveFolder Id="RemoveApplicationProgramMenuFolder" On="uninstall" />
     </Component>
   </Fragment>

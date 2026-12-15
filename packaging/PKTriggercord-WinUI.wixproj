@@ -1,7 +1,7 @@
 <Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup>
     <OutputType>Package</OutputType>
-    <OutputName>PKTriggercord-WinUI-$(Platform)</OutputName>
+    <OutputName>Pentax-K-Tether-$(Platform)</OutputName>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
     <InstallerPlatform>x64</InstallerPlatform>
     <!-- ICE03 misreads language metadata in the self-contained WinUI locale payload. -->

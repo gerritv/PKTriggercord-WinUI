@@ -1,6 +1,6 @@
-# PKTriggercord WinUI
+# Pentax K Tether
 
-PKTriggercord WinUI is a Windows desktop GUI for controlling Pentax cameras, built around the upstream [pkTriggerCord](https://pktriggercord.melda.info/) project.
+Pentax K Tether is a Windows desktop GUI for tethered camera control, built around the upstream [pkTriggerCord](https://pktriggercord.melda.info/) project.
 
 The WinUI GUI is in place, and camera operation has been tested successfully with a Pentax K-5 on Windows 11. The original pkTriggerCord source tree is included in `pktriggercord-master/`.
 

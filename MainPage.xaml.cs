@@ -19,7 +19,7 @@ public sealed partial class MainPage : Page
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
     private readonly Dictionary<string, PendingSettingUpdate> _pendingSettingUpdates = new();
     private bool _busy;
-    private string _saveFolder = IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PKTether");
+    private string _saveFolder = IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Pentax K Tether");
     private string _savePrefix = "K5";
     private int _saveCounter;
     private bool _autoSave;
@@ -661,7 +661,7 @@ public sealed partial class MainPage : Page
             return;
         }
 
-        var folder = string.IsNullOrWhiteSpace(_saveFolder) ? IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PKTether") : _saveFolder;
+        var folder = string.IsNullOrWhiteSpace(_saveFolder) ? IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Pentax K Tether") : _saveFolder;
         Directory.CreateDirectory(folder);
         var extension = type switch
         {

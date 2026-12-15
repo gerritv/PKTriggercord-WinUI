@@ -1,7 +1,7 @@
 param(
     [ValidateSet('x64')]
     [string] $Architecture = 'x64',
-    [string] $Version = '1.0.0.0',
+    [string] $Version = '1.1.0.0',
     [string] $Configuration = 'Release'
 )
 
@@ -26,4 +26,4 @@ New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
 dotnet build $wixProject -c $Configuration -p:Platform=$Architecture -p:Version=$Version -p:PublishDir="$publishDir\" -p:OutputPath="$packageDir\"
 if ($LASTEXITCODE -ne 0) { throw "WiX MSI build failed with exit code $LASTEXITCODE" }
 
-Write-Host "Created MSI in $packageDir"
+Write-Host "Created Pentax K Tether MSI in $packageDir"

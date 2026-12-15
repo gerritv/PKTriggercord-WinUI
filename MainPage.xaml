@@ -8,7 +8,7 @@
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Spacing="4">
-                    <TextBlock Text="PKTether" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Pentax K Tether" Style="{ThemeResource TitleTextBlockStyle}" />
                     <TextBlock x:Name="ConnectionText" Text="Disconnected · ready to discover a Pentax camera" Opacity="0.8" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
@@ -37,7 +37,7 @@
                     <TextBlock Text="No-shutter preview: press the camera’s shutter manually, then select Get preview from camera. The app waits for the new image, displays it, and does not save it." TextWrapping="Wrap" Opacity="0.75" FontSize="12" />
                     <ProgressBar x:Name="DownloadProgress" Minimum="0" Maximum="1" IsIndeterminate="True" Visibility="Collapsed" />
                     <TextBlock x:Name="ActivityText" Text="Connect a camera to begin." TextWrapping="Wrap" />
-                    <TextBlock x:Name="SavedText" Text="Downloads save to Pictures\PKTether." TextWrapping="Wrap" Opacity="0.75" />
+                    <TextBlock x:Name="SavedText" Text="Downloads save to Pictures\Pentax K Tether." TextWrapping="Wrap" Opacity="0.75" />
                 </StackPanel>
             </Border>
 

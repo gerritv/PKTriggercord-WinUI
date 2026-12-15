@@ -1,6 +1,6 @@
 # MSI packaging
 
-Build a self-contained x64 MSI from the repository root in PowerShell:
+Build a self-contained x64 MSI for Pentax K Tether from the repository root in PowerShell:
 
 ```powershell
 .\Package-Msi.ps1
@@ -14,4 +14,4 @@ To set the MSI version, pass a four-part Windows Installer version:
 .\Package-Msi.ps1 -Version 1.2.0.0
 ```
 
-The MSI is written to `artifacts/installer/`. The WiX Toolset SDK is restored through NuGet on the first build.
+The MSI is written to `artifacts/installer/Pentax-K-Tether-x64.msi`. The WiX Toolset SDK is restored through NuGet on the first build.

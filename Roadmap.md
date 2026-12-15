@@ -1,12 +1,12 @@
-# PKTether Windows 11 / WinUI Roadmap
+# Pentax K Tether Windows 11 / WinUI Roadmap
 
 ## Goal
 
-Replace the GTK2 desktop interface with a modern Windows 11 app while retaining the proven Pentax camera control code where practical. The app should preserve the existing PKTether workflow and make useful features currently available only through the command line accessible in the GUI.
+Replace the GTK2 desktop interface with a modern Windows 11 app while retaining the proven Pentax camera control code where practical. The app should preserve the existing Pentax K Tether workflow and make useful features currently available only through the command line accessible in the GUI.
 
 ## Starting point
 
-- PKTether currently works on the user's Windows 11 desktop with a Pentax K-5. Treat this as a confirmed hardware and operating-system baseline.
+- Pentax K Tether currently works on the user's Windows 11 desktop with a Pentax K-5. Treat this as a confirmed hardware and operating-system baseline.
 - Upstream PkTriggerCord separates much of its camera protocol logic from its GTK desktop UI. Its C API covers connection, status, camera settings, shutter/focus actions, and camera-buffer downloads.
 - The upstream Windows transport uses Windows SCSI pass-through calls, and the Pentax protocol documentation describes operation in USB Mass Storage mode rather than PTP.
 - The upstream project is licensed under LGPL-3.0. Keep license notices and comply with the license when modifying or redistributing its code.
@@ -62,7 +62,7 @@ Status: **Complete for the initial API surface.** The x64 WinUI project builds c
 
 ### 4. Deliver a K-5 proof of concept
 
-Status: **Complete: live K-5 proof of concept demonstrated on Windows 11 without UAC elevation.** `CameraDevice.Create()` routes through `pslr_init(NULL, NULL)`, which scans drive letters using `get_drives()` and `get_drive_info()` in `pslr_scsi_win.c`, matching upstream PKTriggerCord. On 2026-12-14 the unpackaged x64 WinUI app discovered and connected to the K-5, read and refreshed status, completed focus and shutter actions, downloaded buffer 0 as a 2,280,881-byte JPEG to `Pictures\PKTether\K5-buffer0-20261214-120539.jpg`, disconnected cleanly, then rediscovered and reconnected. The first buffer read was attempted during a 13-second exposure and correctly failed while the buffer mask was empty; after refreshing status showed the exposure complete (`1/500 s`, buffer mask `0x0001`), the retry succeeded. The app did not launch with only the framework-dependent unpackaged output, so `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` was added; the self-contained app then launched from the normal desktop session with no elevation. The x64 Debug build succeeds with zero warnings and errors.
+Status: **Complete: live K-5 proof of concept demonstrated on Windows 11 without UAC elevation.** `CameraDevice.Create()` routes through `pslr_init(NULL, NULL)`, which scans drive letters using `get_drives()` and `get_drive_info()` in `pslr_scsi_win.c`, matching upstream PKTriggerCord. On 2026-12-14 the unpackaged x64 WinUI app discovered and connected to the K-5, read and refreshed status, completed focus and shutter actions, downloaded buffer 0 as a 2,280,881-byte JPEG to `Pictures\Pentax K Tether\K5-buffer0-20261214-120539.jpg`, disconnected cleanly, then rediscovered and reconnected. The first buffer read was attempted during a 13-second exposure and correctly failed while the buffer mask was empty; after refreshing status showed the exposure complete (`1/500 s`, buffer mask `0x0001`), the retry succeeded. The app did not launch with only the framework-dependent unpackaged output, so `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` was added; the self-contained app then launched from the normal desktop session with no elevation. The x64 Debug build succeeds with zero warnings and errors.
 
 Using the user's Windows 11 desktop and Pentax K-5, demonstrate:
 
@@ -72,7 +72,7 @@ Using the user's Windows 11 desktop and Pentax K-5, demonstrate:
 - Downloading an image from the camera buffer and saving it locally.
 - Disconnecting and reconnecting cleanly.
 
-This validates the interop and packaging path against the already working PKTether setup.
+This validates the interop and packaging path against the already working Pentax K Tether setup.
 
 ### 5. Replace the GTK interface
 
@@ -99,7 +99,7 @@ This validates the interop and packaging path against the already working PKTeth
 ## Main risks and decisions
 
 - **Interop correctness:** Native callbacks, buffers, enum values, and handle ownership must be mapped correctly across the C/C# boundary.
-- **Windows transport scope:** Existing PKTether operation on Windows 11 with the K-5 substantially reduces uncertainty for that setup. Other PCs, USB controllers, and camera models still need validation.
+- **Windows transport scope:** Existing Pentax K Tether operation on Windows 11 with the K-5 substantially reduces uncertainty for that setup. Other PCs, USB controllers, and camera models still need validation.
 - **Feature surface:** The GTK UI is substantial, and CLI-only features may require API work in addition to new WinUI controls.
 - **License compliance:** Review LGPL-3.0 requirements for modified library code and distributed binaries.
 
