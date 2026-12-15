@@ -13,7 +13,8 @@
 - Added a camera settings dialog for exposure, JPEG controls, file format, save naming/folder, auto-save, auto-delete, save-as, and buffer deletion.
 - Made camera setting changes live and corrected the aperture slider's lens f-number bounds.
 - Compactly arranged exposure and JPEG controls in two columns and placed Save Settings beneath them so the full dialog fits a smaller viewport.
-- Expanded the settings popup again while keeping its compact vertical layout.
+- Resized and compacted the camera settings dialog, keeping Exposure and JPEG controls in equal columns and fitting Save Settings, including the destination folder, above the footer.
+- Capped the save-name field and widened the counter column so the name, counter, and spin buttons remain visible together.
 
 ## 2026-12-14 — K-5 proof of concept (Issue #3)
 

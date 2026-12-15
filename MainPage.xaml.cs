@@ -242,8 +242,8 @@ public sealed partial class MainPage : Page
             catch (Exception ex) { Log($"Folder selection failed: {ex.Message}"); }
         };
 
-        var exposurePanel = new StackPanel { Spacing = 8 };
-        var jpegPanel = new StackPanel { Spacing = 8 };
+        var exposurePanel = new StackPanel { Spacing = 4 };
+        var jpegPanel = new StackPanel { Spacing = 4 };
         AddSection(exposurePanel, "Exposure");
         exposurePanel.Children.Add(mode);
         exposurePanel.Children.Add(aperture.View);
@@ -270,14 +270,16 @@ public sealed partial class MainPage : Page
         jpegPanel.Children.Add(contrast.View);
         jpegPanel.Children.Add(hue.View);
 
-        var columns = new Grid { ColumnSpacing = 12 };
+        var columns = new Grid { ColumnSpacing = 16, HorizontalAlignment = HorizontalAlignment.Stretch };
         columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var jpegCard = SectionCard(jpegPanel);
+        jpegCard.HorizontalAlignment = HorizontalAlignment.Stretch;
+        jpegCard.MinWidth = 0;
         Grid.SetColumn(jpegCard, 1);
         columns.Children.Add(jpegCard);
 
-        var savePanel = new StackPanel { Spacing = 8 };
+        var savePanel = new StackPanel { Spacing = 4 };
         AddSection(savePanel, "Save Settings");
         var saveActionRow = new Grid { ColumnSpacing = 6 };
         saveActionRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -300,8 +302,9 @@ public sealed partial class MainPage : Page
         nameRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Auto) });
         nameRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         nameRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Auto) });
-        nameRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(56) });
+        nameRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(72) });
         nameRow.Children.Add(new TextBlock { Text = "Name", VerticalAlignment = VerticalAlignment.Center });
+        prefix.MaxWidth = 220;
         nameRow.Children.Add(prefix);
         Grid.SetColumn(prefix, 1);
         var counterLabel = new TextBlock { Text = "#", VerticalAlignment = VerticalAlignment.Center };
@@ -310,28 +313,35 @@ public sealed partial class MainPage : Page
         Grid.SetColumn(counter, 3);
         nameRow.Children.Add(counter);
         savePanel.Children.Add(nameRow);
-        var folderRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        folder.Width = 350;
+        var folderRow = new Grid { ColumnSpacing = 8 };
+        folderRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        folderRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(folder, 0);
+        Grid.SetColumn(browse, 1);
         folderRow.Children.Add(folder);
         folderRow.Children.Add(browse);
         savePanel.Children.Add(folderRow);
 
-        var content = new StackPanel { Spacing = 8 };
+        var content = new StackPanel { Spacing = 4, HorizontalAlignment = HorizontalAlignment.Stretch };
         var exposureCard = SectionCard(exposurePanel);
+        exposureCard.HorizontalAlignment = HorizontalAlignment.Stretch;
+        exposureCard.MinWidth = 0;
         columns.Children.Add(exposureCard);
         content.Children.Add(columns);
         content.Children.Add(SectionCard(savePanel));
-        var scroll = new ScrollViewer { Content = content, Width = 560, MaxHeight = 600, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         var dialog = new ContentDialog
         {
             Title = "Camera Settings",
-            Content = scroll,
+            Content = content,
             CloseButtonText = "Done",
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot,
-            Width = 620,
-            MinWidth = 600,
-            MaxWidth = 700
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Center,
+            MinWidth = 760,
+            Width = 900,
+            MaxWidth = 900,
+            MaxHeight = 1000
         };
 
         return new SettingsDialogControls
@@ -355,7 +365,7 @@ public sealed partial class MainPage : Page
 
     private static SliderRow AddSlider(string label, double minimum, double maximum, double value, double step, Func<double, string> format)
     {
-        var row = new StackPanel { Spacing = 2 };
+        var row = new StackPanel { Spacing = 1 };
         var heading = new Grid();
         heading.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         heading.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -371,9 +381,9 @@ public sealed partial class MainPage : Page
             Value = Math.Clamp(value, minimum, maximum),
             StepFrequency = step,
             TickFrequency = step,
-            Height = 28,
-            MinHeight = 28,
-            Margin = new Thickness(0, -3, 0, -3),
+            Height = 24,
+            MinHeight = 24,
+            Margin = new Thickness(0, -4, 0, -4),
             IsThumbToolTipEnabled = false
         };
         slider.ValueChanged += (_, args) => valueText.Text = format(args.NewValue);
@@ -397,7 +407,7 @@ public sealed partial class MainPage : Page
         BorderThickness = new Thickness(1),
         BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(80, 128, 128, 128)),
         CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(8),
+            Padding = new Thickness(6),
         Child = content
     };
 
