@@ -4,6 +4,8 @@ PKTriggercord WinUI is a Windows desktop GUI for controlling Pentax cameras, bui
 
 The WinUI GUI is in place, and camera operation has been tested successfully with a Pentax K-5 on Windows 11. The original pkTriggerCord source tree is included in `pktriggercord-master/`.
 
+![image 20261215 123205](image_20261215_123205.png)
+
 ## Build
 
 Open `PKTriggercord-WinUI.slnx` in Visual Studio, or build from a Developer PowerShell:
