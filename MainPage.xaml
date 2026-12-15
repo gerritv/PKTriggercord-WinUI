@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
     <ScrollViewer>
-        <StackPanel Spacing="20" Padding="28" MaxWidth="1180" HorizontalAlignment="Left">
+        <StackPanel Spacing="10" Padding="12">
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Spacing="4">
@@ -18,71 +18,76 @@
                 </StackPanel>
             </Grid>
 
-            <Grid ColumnSpacing="20">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
-                <StackPanel Spacing="16">
-                    <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="10" Padding="18">
-                        <StackPanel Spacing="14">
-                            <TextBlock Text="Shoot" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Button x:Name="FocusButton" Content="Focus" Click="Focus_Click" IsEnabled="False" />
-                                <Button x:Name="ShutterButton" Content="Take picture" Click="Shutter_Click" IsEnabled="False" />
-                                <Button x:Name="CameraSettingsButton" Content="Camera settings" Click="CameraSettings_Click" IsEnabled="False" />
-                            </StackPanel>
-                            <TextBlock Text="Focus and shutter actions run in the background while camera activity is shown below." TextWrapping="Wrap" Opacity="0.75" />
-                        </StackPanel>
-                    </Border>
-                    <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="10" Padding="18">
-                        <StackPanel Spacing="12">
-                            <TextBlock Text="Camera state" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                            <Grid ColumnSpacing="18" RowSpacing="12">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                <StackPanel><TextBlock Text="ISO" Opacity="0.7"/><TextBlock x:Name="IsoText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
-                                <StackPanel Grid.Column="1"><TextBlock Text="Shutter" Opacity="0.7"/><TextBlock x:Name="ShutterStateText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
-                                <StackPanel Grid.Row="1"><TextBlock Text="Aperture" Opacity="0.7"/><TextBlock x:Name="ApertureText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Text="Exposure compensation" Opacity="0.7"/><TextBlock x:Name="ExposureText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
-                                <StackPanel Grid.Row="2"><TextBlock Text="Exposure mode · drive" Opacity="0.7"/><TextBlock x:Name="ModeText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"/></StackPanel>
-                                <StackPanel Grid.Row="2" Grid.Column="1"><TextBlock Text="Focus mode · white balance" Opacity="0.7"/><TextBlock x:Name="FocusModeText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"/></StackPanel>
-                            </Grid>
-                            <TextBlock x:Name="BufferStateText" Text="Buffers: —" Opacity="0.8" />
-                            <TextBlock x:Name="SettingsText" Text="Camera settings will appear after connecting." TextWrapping="Wrap" Opacity="0.8" />
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Name="StatusDetailsButton" Content="Status info" Click="StatusDetails_Click" IsEnabled="False" />
-                                <Button x:Name="StatusHexButton" Content="Status hexdump" Click="StatusHex_Click" IsEnabled="False" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
+            <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="10" Padding="10">
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="Capture" Style="{ThemeResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <Button x:Name="ShutterButton" Content="Take picture" Click="Shutter_Click" IsEnabled="False" />
+                        <Button x:Name="FocusButton" Content="Focus" Click="Focus_Click" IsEnabled="False" />
+                        <Button x:Name="CameraSettingsButton" Content="Camera settings" Click="CameraSettings_Click" IsEnabled="False" />
+                        <ComboBox x:Name="BufferTypeBox" SelectedIndex="1" MinWidth="170" VerticalAlignment="Center">
+                            <ComboBoxItem Content="PEF · RAW" Tag="Pef" />
+                            <ComboBoxItem Content="DNG · RAW" Tag="Dng" />
+                            <ComboBoxItem Content="JPEG · full size" Tag="JpegMax" />
+                            <ComboBoxItem Content="Preview" Tag="Preview" />
+                        </ComboBox>
+                        <Button x:Name="DownloadButton" Content="Download image" Click="Download_Click" IsEnabled="False" />
+                        <Button x:Name="PreviewButton" Content="Get preview from camera" Click="Preview_Click" IsEnabled="False" />
+                    </StackPanel>
+                    <TextBlock Text="No-shutter preview: press the camera’s shutter manually, then select Get preview from camera. The app waits for the new image, displays it, and does not save it." TextWrapping="Wrap" Opacity="0.75" FontSize="12" />
+                    <ProgressBar x:Name="DownloadProgress" Minimum="0" Maximum="1" IsIndeterminate="True" Visibility="Collapsed" />
+                    <TextBlock x:Name="ActivityText" Text="Connect a camera to begin." TextWrapping="Wrap" />
+                    <TextBlock x:Name="SavedText" Text="Downloads save to Pictures\PKTether." TextWrapping="Wrap" Opacity="0.75" />
                 </StackPanel>
+            </Border>
 
-                <StackPanel Grid.Column="1" Spacing="16">
-                    <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="10" Padding="18">
-                        <StackPanel Spacing="12">
-                            <TextBlock Text="Capture preview" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                            <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="6" MinHeight="280">
-                                <Grid>
-                                    <Image x:Name="PreviewImage" Stretch="Uniform" MaxHeight="420" />
-                                    <TextBlock x:Name="PreviewPlaceholder" Text="Download a preview to see it here" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.65" />
-                                </Grid>
-                            </Border>
-                            <TextBlock Text="Thumbnail RGB histogram" Style="{ThemeResource BodyStrongTextBlockStyle}" />
-                            <Canvas x:Name="HistogramCanvas" Height="100" HorizontalAlignment="Stretch" Visibility="Collapsed" />
-                            <ComboBox x:Name="BufferTypeBox" SelectedIndex="0" Header="Image from camera buffer 0" HorizontalAlignment="Stretch">
-                                <ComboBoxItem Content="JPEG · full size" Tag="JpegMax" />
-                                <ComboBoxItem Content="DNG · RAW" Tag="Dng" />
-                                <ComboBoxItem Content="PEF · RAW" Tag="Pef" />
-                                <ComboBoxItem Content="Preview" Tag="Preview" />
-                            </ComboBox>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Name="DownloadButton" Content="Download image" Click="Download_Click" IsEnabled="False" />
-                                <Button x:Name="PreviewButton" Content="Get preview" Click="Preview_Click" IsEnabled="False" />
+            <Grid ColumnSpacing="12" Height="560">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="3*" MinWidth="420"/><ColumnDefinition Width="2*" MinWidth="300"/></Grid.ColumnDefinitions>
+                <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="6">
+                    <Grid Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="6">
+                        <Image x:Name="PreviewImage" Stretch="Uniform" />
+                        <TextBlock x:Name="PreviewPlaceholder" Text="Take a picture or download a preview to see it here" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.65" />
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="8">
+                        <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="8">
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Thumbnail" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="6" Height="105">
+                                    <Grid>
+                                        <Image x:Name="ThumbnailImage" Stretch="Uniform" />
+                                        <TextBlock x:Name="ThumbnailPlaceholder" Text="Preview thumbnail" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" />
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="Thumbnail RGB histogram" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                <Canvas x:Name="HistogramCanvas" Height="72" HorizontalAlignment="Stretch" Visibility="Collapsed" />
                             </StackPanel>
-                            <ProgressBar x:Name="DownloadProgress" Minimum="0" Maximum="1" IsIndeterminate="True" Visibility="Collapsed" />
-                            <TextBlock x:Name="ActivityText" Text="Connect a camera to begin." TextWrapping="Wrap" />
-                            <TextBlock x:Name="SavedText" Text="Downloads save to Pictures\PKTether." TextWrapping="Wrap" Opacity="0.8" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                        </Border>
+                        <Border BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="10">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Camera state" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                <Grid ColumnSpacing="12" RowSpacing="8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                    <StackPanel><TextBlock Text="ISO" Opacity="0.7"/><TextBlock x:Name="IsoText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
+                                    <StackPanel Grid.Column="1"><TextBlock Text="Shutter" Opacity="0.7"/><TextBlock x:Name="ShutterStateText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
+                                    <StackPanel Grid.Row="1"><TextBlock Text="Aperture" Opacity="0.7"/><TextBlock x:Name="ApertureText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
+                                    <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Text="Exposure" Opacity="0.7"/><TextBlock x:Name="ExposureText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}"/></StackPanel>
+                                    <StackPanel Grid.Row="2"><TextBlock Text="Mode · drive" Opacity="0.7"/><TextBlock x:Name="ModeText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"/></StackPanel>
+                                    <StackPanel Grid.Row="2" Grid.Column="1"><TextBlock Text="Focus · WB" Opacity="0.7"/><TextBlock x:Name="FocusModeText" Text="—" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"/></StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="BufferStateText" Text="Buffers: —" Opacity="0.8" TextWrapping="Wrap" />
+                                <TextBlock x:Name="SettingsText" Text="Camera settings will appear after connecting." TextWrapping="Wrap" Opacity="0.75" FontSize="12" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="StatusDetailsButton" Content="Status info" Click="StatusDetails_Click" IsEnabled="False" />
+                                    <Button x:Name="StatusHexButton" Content="Status hexdump" Click="StatusHex_Click" IsEnabled="False" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
             </Grid>
 
             <Expander Header="Activity log" IsExpanded="False">

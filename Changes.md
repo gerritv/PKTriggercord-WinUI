@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-15 — Capture preview workflow and main screen (Issue #7)
+
+- Reworked the main screen around a large capture image, with the thumbnail, RGB histogram, and compact camera state in a right-side panel.
+- Moved capture controls above the image and adjusted panel heights and spacing to make the main workspace fit better in full screen.
+- Connected the main save-type selector to Camera Settings for PEF, DNG, and JPEG.
+- Made Get preview from camera follow the no-shutter workflow: clear the previous camera buffer, wait for a new image from the physical shutter, display its preview without saving, and delete the downloaded buffer.
+- Updated Take picture to wait for the new capture and display its preview. Display-only preview downloads no longer write a file.
+
 ## 2026-12-14 — WinUI camera interface
 
 - Reorganized the page into shooting, camera state, capture preview, and download tasks.

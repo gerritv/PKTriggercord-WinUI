@@ -25,6 +25,7 @@ public sealed partial class MainPage : Page
     private bool _autoSave;
     private bool _autoDelete;
     private int _cameraFileFormat = 1;
+    private bool _syncingFileFormat;
 
     private static readonly int[] ApertureSteps = [10, 11, 12, 14, 16, 17, 18, 20, 22, 24, 25, 28, 32, 35, 40, 45, 50, 56, 63, 67, 71, 80, 90, 95, 100, 110, 130, 140, 160, 180, 190, 200, 220, 250, 280, 320, 360, 400, 450, 510, 570];
     private static readonly int[] IsoSteps = [80, 100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800, 16000, 20000, 25600, 32000, 40000, 51200, 64000, 80000, 102400];
@@ -36,7 +37,19 @@ public sealed partial class MainPage : Page
         (1,1250),(1,1600),(1,2000),(1,2500),(1,3200),(1,4000),(1,5000),(1,6400),(1,8000)
     ];
 
-    public MainPage() => InitializeComponent();
+    public MainPage()
+    {
+        InitializeComponent();
+        BufferTypeBox.SelectionChanged += BufferTypeBox_SelectionChanged;
+    }
+
+    private void BufferTypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_syncingFileFormat || BufferTypeBox.SelectedIndex is < 0 or > 2) return;
+        _cameraFileFormat = BufferTypeBox.SelectedIndex;
+        if (_camera is not null)
+            QueueSettingUpdate("file-format", camera => camera.SetFileFormatAsync(_cameraFileFormat));
+    }
 
     private async void Connect_Click(object sender, RoutedEventArgs e)
     {
@@ -112,11 +125,27 @@ public sealed partial class MainPage : Page
 
     private async void Shutter_Click(object sender, RoutedEventArgs e) => await RunUiAsync(async () =>
     {
+        var camera = RequireCamera();
+        ActivityText.Text = "Preparing camera buffer…";
+        if ((_lastBufferMask & 1) != 0)
+        {
+            await camera.DeleteBufferAsync(0);
+            Log("Cleared previous camera buffer 0 before capture.");
+        }
         ActivityText.Text = "Requesting capture…";
-        await RequireCamera().ShutterAsync();
-        ActivityText.Text = "Capture requested. Refresh status or download the camera buffer when ready.";
-        Log("Shutter action completed; capture requested.");
+        await camera.ShutterAsync();
+        Log("Shutter action completed; waiting for the new camera buffer.");
+        var ready = false;
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
+            await Task.Delay(250);
+            var status = await camera.GetStatusAsync();
+            _lastBufferMask = status.BufferMask;
+            if ((status.BufferMask & 1) != 0) { ready = true; break; }
+        }
+        if (!ready) throw new InvalidOperationException("The camera did not report a new image buffer after capture.");
         await RefreshStatusAsync();
+        await DownloadAsync(CameraBufferType.Preview, previewOnly: true);
         if (_autoSave && (_lastBufferMask & 1) != 0)
             await DownloadAsync(_cameraFileFormat switch { 0 => CameraBufferType.Pef, 1 => CameraBufferType.Dng, _ => CameraBufferType.JpegMax }, previewOnly: false);
     });
@@ -127,6 +156,10 @@ public sealed partial class MainPage : Page
     {
         ActivityText.Text = "Loading camera settings…";
         var state = await RequireCamera().GetCameraSettingsStateAsync();
+        _cameraFileFormat = Math.Clamp(state.UserFileFormat, 0, 2);
+        _syncingFileFormat = true;
+        BufferTypeBox.SelectedIndex = _cameraFileFormat;
+        _syncingFileFormat = false;
         var controls = CreateSettingsDialog(state);
         WireLiveSettings(state, controls);
         await controls.Dialog.ShowAsync();
@@ -466,6 +499,9 @@ public sealed partial class MainPage : Page
             if (format >= 0)
             {
                 _cameraFileFormat = format;
+                _syncingFileFormat = true;
+                BufferTypeBox.SelectedIndex = format;
+                _syncingFileFormat = false;
                 QueueSettingUpdate("file-format", camera => camera.SetFileFormatAsync(format));
             }
         };
@@ -560,7 +596,42 @@ public sealed partial class MainPage : Page
 
     private async void Preview_Click(object sender, RoutedEventArgs e) => await RunUiAsync(async () =>
     {
-        await DownloadAsync(CameraBufferType.Preview, previewOnly: true);
+        var camera = RequireCamera();
+        var originalLabel = PreviewButton.Content;
+        try
+        {
+            var status = await camera.GetStatusAsync();
+            _lastBufferMask = status.BufferMask;
+            if ((status.BufferMask & 1) != 0)
+            {
+                ActivityText.Text = "Clearing the previous image buffer. Press the camera shutter when prompted…";
+                await camera.DeleteBufferAsync(0);
+                Log("Cleared previous camera buffer 0 before waiting for a manual capture.");
+            }
+
+            PreviewButton.Content = "Waiting for camera shutter…";
+            ActivityText.Text = "Waiting for a new camera image. Press the camera’s shutter now…";
+            Log("Waiting for a new camera buffer from a manual shutter press (no shutter command sent).");
+            var ready = false;
+            for (var attempt = 0; attempt < 1200; attempt++)
+            {
+                await Task.Delay(100);
+                status = await camera.GetStatusAsync();
+                _lastBufferMask = status.BufferMask;
+                if ((status.BufferMask & 1) != 0) { ready = true; break; }
+            }
+            if (!ready) throw new TimeoutException("No new camera image arrived within two minutes. Press Get preview from camera to try again.");
+
+            await DownloadAsync(CameraBufferType.Preview, previewOnly: true);
+            await camera.DeleteBufferAsync(0);
+            _lastBufferMask = (await camera.GetStatusAsync()).BufferMask;
+            BufferStateText.Text = $"Available buffer mask: 0x{_lastBufferMask:X4}";
+            Log("Deleted camera buffer 0 after displaying the manually captured preview.");
+        }
+        finally
+        {
+            PreviewButton.Content = originalLabel;
+        }
     });
 
     private async void Download_Click(object sender, RoutedEventArgs e)
@@ -582,6 +653,14 @@ public sealed partial class MainPage : Page
         var download = await camera.DownloadBufferAsync(0, type, type == CameraBufferType.Preview ? 4 : 0);
         DownloadProgress.Visibility = Visibility.Collapsed;
 
+        if (previewOnly)
+        {
+            await ShowPreviewAsync(download.Data);
+            ActivityText.Text = "Preview updated from camera buffer 0.";
+            Log($"Displayed camera preview ({download.Length:N0} bytes) without saving a file.");
+            return;
+        }
+
         var folder = string.IsNullOrWhiteSpace(_saveFolder) ? IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PKTether") : _saveFolder;
         Directory.CreateDirectory(folder);
         var extension = type switch
@@ -596,9 +675,9 @@ public sealed partial class MainPage : Page
         SavedText.Text = $"Saved {download.Length:N0} bytes · {path}";
 
         if (type is CameraBufferType.Preview or CameraBufferType.Thumbnail)
-            await ShowPreviewAsync(path);
-        else if (previewOnly)
-            await ShowPreviewAsync(path);
+            await ShowPreviewAsync(download.Data);
+        else if (type == CameraBufferType.JpegMax || type == CameraBufferType.JpegMaxM1 || type == CameraBufferType.JpegMaxM2 || type == CameraBufferType.JpegMaxM3)
+            await ShowPreviewAsync(download.Data);
 
         if (_autoDelete)
         {
@@ -611,12 +690,27 @@ public sealed partial class MainPage : Page
 
     private async Task ShowPreviewAsync(string path)
     {
-        var file = await StorageFile.GetFileFromPathAsync(path);
-        using var stream = await file.OpenReadAsync();
+        var bytes = await File.ReadAllBytesAsync(path);
+        await ShowPreviewAsync(bytes);
+    }
+
+    private async Task ShowPreviewAsync(byte[] bytes)
+    {
+        using var stream = new Windows.Storage.Streams.InMemoryRandomAccessStream();
+        using (var writer = new Windows.Storage.Streams.DataWriter(stream))
+        {
+            writer.WriteBytes(bytes);
+            await writer.StoreAsync();
+            await writer.FlushAsync();
+            writer.DetachStream();
+        }
+        stream.Seek(0);
         var bitmap = new BitmapImage();
         await bitmap.SetSourceAsync(stream);
         PreviewImage.Source = bitmap;
+        ThumbnailImage.Source = bitmap;
         PreviewPlaceholder.Visibility = Visibility.Collapsed;
+        ThumbnailPlaceholder.Visibility = Visibility.Collapsed;
         await ShowHistogramAsync(stream);
     }
 
