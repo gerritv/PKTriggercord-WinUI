@@ -15,3 +15,13 @@ The WinUI project currently builds as a starter shell. The upstream C applicatio
 ## Source
 
 `pktriggercord-master/` is the upstream pkTriggerCord source distribution. Preserve its included copyright notices and license terms when modifying or redistributing that code.
+
+## Windows installer
+
+Build a self-contained x64 Windows Installer package (MSI) with:
+
+```powershell
+.\Package-Msi.ps1
+```
+
+The MSI installs the application, adds an all-users Start Menu shortcut for Windows Search, and installs the upstream `pktriggercord-master/COPYING` license. See [packaging/README.md](packaging/README.md) for versioning details.

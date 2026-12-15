@@ -6,3 +6,5 @@ pktriggercord-master.zip
 
 # Native DLL build outputs
 artifacts/
+
+publish/

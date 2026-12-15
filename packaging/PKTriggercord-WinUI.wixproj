@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <OutputName>PKTriggercord-WinUI-$(Platform)</OutputName>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- ICE03 misreads language metadata in the self-contained WinUI locale payload. -->
+    <SuppressIces>ICE03</SuppressIces>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildProjectDirectory)\..\publish\$(Platform)\</PublishDir>
+    <DefineConstants>ProductVersion=$(Version);PublishDir=$(PublishDir);RepoRoot=$(MSBuildProjectDirectory)\..\;$(DefineConstants)</DefineConstants>
+  </PropertyGroup>
+</Project>
