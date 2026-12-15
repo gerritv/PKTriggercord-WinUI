@@ -1,6 +1,8 @@
 # PKTriggercord WinUI
 
-Visual Studio solution for the WinUI application shell, alongside the upstream pkTriggerCord source tree in `pktriggercord-master/`.
+PKTriggercord WinUI is a Windows desktop GUI for controlling Pentax cameras, built around the upstream [pkTriggerCord](https://pktriggercord.melda.info/) project.
+
+The WinUI GUI is in place, and camera operation has been tested successfully with a Pentax K-5 on Windows 11. The original pkTriggerCord source tree is included in `pktriggercord-master/`.
 
 ## Build
 
@@ -10,7 +12,7 @@ Open `PKTriggercord-WinUI.slnx` in Visual Studio, or build from a Developer Powe
 dotnet build .\PKTriggercord-WinUI.slnx -c Debug -p:Platform=x64
 ```
 
-The WinUI project currently builds as a starter shell. The upstream C application remains under `pktriggercord-master/`; its GTK based desktop UI and C backend are not yet integrated into the WinUI app. See that directory's `README.md` and `Makefile` for its original build targets and dependencies.
+See `pktriggercord-master/README.md` and `pktriggercord-master/Makefile` for information about the upstream project and its original build targets.
 
 ## Source
 
